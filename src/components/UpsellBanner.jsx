@@ -1,3 +1,4 @@
+import { PRICE_UPSELL, PRICE_REGULAR, CURRENCY } from '../config/integration'
 import './UpsellBanner.css'
 
 /**
@@ -12,6 +13,9 @@ export default function UpsellBanner() {
       <div className="upsell-banner__title">רגע, לפני שאת הולכת לצפות בקורס…</div>
       <div className="upsell-banner__sub">
         יש לי הצעה חד־פעמית, <b>רק למי שהצטרפה עכשיו</b>
+      </div>
+      <div className="upsell-banner__price">
+        Profit Boost ב־<b>{PRICE_UPSELL} {CURRENCY}</b> במקום <s>{PRICE_REGULAR} {CURRENCY}</s>, רק בדף הזה
       </div>
       <div className="upsell-banner__arrow" aria-hidden="true">↓</div>
     </div>

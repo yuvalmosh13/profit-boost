@@ -27,8 +27,15 @@ export const CONVERSION_MODE = 'checkout' // 'checkout' | 'lead'
 // >>> PASTE RAV MESSER URL HERE <<<
 // The SINGLE link every CTA on the page points to — checkout / payment page /
 // signup form from Rav Messer. Change it here once and all buttons update.
-export const RAV_MESSER_URL =
-  'https://secure.cardcom.solutions/EA/EA5/EbjOxqDDkmWShpZHPpPyQ/PaymentSP'
+// The /upsell page (shown right after buying Quick Tips) has its own,
+// cheaper Cardcom payment page and price.
+export const IS_UPSELL =
+  typeof window !== 'undefined' &&
+  window.location.pathname.replace(/\/+$/, '') === '/upsell'
+
+export const RAV_MESSER_URL = IS_UPSELL
+  ? 'https://secure.cardcom.solutions/EA/EA5/aW7OP2LPI0qVPYSKO7Kg/PaymentSP' // upsell, 67
+  : 'https://secure.cardcom.solutions/EA/EA5/EbjOxqDDkmWShpZHPpPyQ/PaymentSP'
 
 // CHECKOUT_URL is the canonical name used across the code for the payment page.
 // It points to RAV_MESSER_URL above — paste your Rav Messer checkout link there.
@@ -83,7 +90,9 @@ export const RAV_MESSER_PIXEL_ID = 'PASTE_RAV_MESSER_PIXEL_ID_HERE'
  * 4) PRICING (display only — does NOT charge anything)
  *    Actual charging happens on the Rav Messer checkout page.
  * ------------------------------------------------------------------- */
-export const PRICE_LAUNCH = 97 // מחיר נוכחי
+export const PRICE_REGULAR = 97 // מחיר רגיל של הדף
+export const PRICE_UPSELL = 67 // מחיר אפסייל, רק ב־/upsell
+export const PRICE_LAUNCH = IS_UPSELL ? PRICE_UPSELL : PRICE_REGULAR // מחיר נוכחי
 export const PRICE_FULL = 147 // מחיר מקורי / עוגן
 export const CURRENCY = '₪'
 

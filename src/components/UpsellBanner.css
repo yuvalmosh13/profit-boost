@@ -26,6 +26,18 @@
   color: #f3dcd2;
 }
 .upsell-banner__sub b { color: #fff; }
+.upsell-banner__price {
+  display: inline-block;
+  margin-top: 10px;
+  background: #c06a4d;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 999px;
+}
+.upsell-banner__price b { font-size: 20px; }
+.upsell-banner__price s { opacity: 0.8; }
 .upsell-banner__arrow {
   font-size: 22px;
   margin-top: 4px;
