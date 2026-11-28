@@ -25,6 +25,8 @@ if (path === '/ads-dashboard') {
       <CreativeKit />
     </Suspense>
   )
+} else if (path === '/upsell') {
+  root = <App upsell />
 } else {
   root = <App />
 }

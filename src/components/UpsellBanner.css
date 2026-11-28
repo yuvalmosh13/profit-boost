@@ -1,0 +1,40 @@
+.upsell-banner {
+  background: linear-gradient(180deg, #3e2a24, #2f201b);
+  color: #fff;
+  text-align: center;
+  padding: 16px 16px 14px;
+}
+.upsell-banner__ok {
+  display: inline-block;
+  background: rgba(125, 148, 128, 0.25);
+  border: 1px solid rgba(125, 148, 128, 0.6);
+  color: #e6f0e7;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.upsell-banner__title {
+  font-size: clamp(22px, 5.5vw, 30px);
+  font-weight: 800;
+  line-height: 1.25;
+}
+.upsell-banner__sub {
+  font-size: 18px;
+  margin-top: 4px;
+  color: #f3dcd2;
+}
+.upsell-banner__sub b { color: #fff; }
+.upsell-banner__arrow {
+  font-size: 22px;
+  margin-top: 4px;
+  color: #f3dcd2;
+  animation: upsell-bob 1.4s ease-in-out infinite;
+}
+@keyframes upsell-bob {
+  50% { transform: translateY(5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .upsell-banner__arrow { animation: none; }
+}

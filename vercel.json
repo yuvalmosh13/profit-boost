@@ -3,6 +3,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     { "source": "/ads-dashboard", "destination": "/index.html" },
-    { "source": "/creative-kit", "destination": "/index.html" }
+    { "source": "/creative-kit", "destination": "/index.html" },
+    { "source": "/upsell", "destination": "/index.html" }
   ]
 }

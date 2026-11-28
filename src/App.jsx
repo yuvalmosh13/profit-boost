@@ -15,11 +15,12 @@ import Footer from './components/Footer'
 import StickyCTA from './components/StickyCTA'
 import EmailModal from './components/EmailModal'
 import CTAButton from './components/CTAButton'
+import UpsellBanner from './components/UpsellBanner'
 import { CONVERSION_MODE, hasLeadEmbed } from './config/integration'
 import { setEmailModalOpenFn } from './lib/cta'
 import './components/AboutYuval.css'
 
-export default function App() {
+export default function App({ upsell = false }) {
   const [emailModalOpen, setEmailModalOpen] = useState(false)
   const showLeadForm = CONVERSION_MODE === 'lead' || hasLeadEmbed
 
@@ -30,6 +31,7 @@ export default function App() {
   return (
     <>
       <main>
+        {upsell && <UpsellBanner />}
         <Hero />
         <Problem />
         <FailedSolutions />
