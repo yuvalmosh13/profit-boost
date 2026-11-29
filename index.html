@@ -22,8 +22,31 @@
          src/lib/tracking.js and reads the IDs from src/config/integration.js.
          ================================================================== -->
 
-    <!-- >>> PASTE META (FACEBOOK) PIXEL BASE CODE HERE <<< -->
-    <!--   (the <script>...fbq('init', 'YOUR_PIXEL_ID')...fbq('track','PageView')...</script> block) -->
+    <!-- Meta pixel, only on /upsell: Cardcom sends Quick Tips buyers here after
+         payment, so this is where the Quick Tips Purchase is reported. -->
+    <script>
+      (function () {
+        if (location.pathname.replace(/\/+$/, '') !== '/upsell') return
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+        document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1358733669632148')
+        fbq('track', 'PageView')
+        // Count a purchase only when the visit really comes from the Cardcom
+        // payment page, and only once per browser session.
+        var fromCardcom = /cardcom/i.test(document.referrer) || /[?&](lowprofilecode|internaldealnumber|ResponseCode)=/i.test(location.search)
+        var done = false
+        try { done = sessionStorage.getItem('qtPurchaseSent') === '1' } catch (e) {}
+        if (fromCardcom && !done) {
+          // Black Friday price until 30.11.2026, regular price after.
+          var price = new Date() < new Date('2026-12-01T00:00:00+02:00') ? 247 : 349
+          fbq('track', 'Purchase', { value: price, currency: 'ILS', content_name: 'Quick Tips', content_ids: ['quicktips'], content_type: 'product' })
+          try { sessionStorage.setItem('qtPurchaseSent', '1') } catch (e) {}
+        }
+      })()
+    </script>
 
     <!-- >>> PASTE GOOGLE ANALYTICS (gtag.js) SNIPPET HERE <<< -->
     <!--   (the two <script> tags Google gives you for G-XXXXXXXXXX) -->
